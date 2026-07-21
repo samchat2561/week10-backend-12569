@@ -1,6 +1,6 @@
 const express = require('express');
 const app = express();
-const router = express.Router();
+const userRouter = require('./routes/users');
 
 app.use(express.json());
 
@@ -12,13 +12,6 @@ const users = [
 
 app.get('/', (req, res) => {
     return res.send(`สวัสดียามเช้า`);
-});
-
-// Define Router Routes
-// http://localhost:3000/users
-router.get('/users', (req, res) => {
-    // นำตัวแปร users มาส่งออกเป็น JSON หรือจะส่งแค่ข้อความก็ได้
-    res.status(200).json(users);
 });
 
 // 1. Dynamic Route (สั้นกระชับ ค้นหาแล้วส่งผลลัพธ์ทันที)
@@ -38,7 +31,7 @@ app.get('/search', (req, res) => {
 
 // 1. นำ Router ไปเชื่อมต่อกับ app
 // สามารถระบุ Path นำหน้า (Prefix) ได้ เช่น '/api' หรือถ้าใช้ '/' จะเข้าผ่าน /users ได้ตรงๆ
-app.use('/api', router);
+app.use('/users', userRouter);
 
 const PORT = 3000;
 app.listen(PORT, () => {
