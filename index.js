@@ -1,24 +1,17 @@
 const express = require('express');
 const app = express();
-const userRouter = require('./routes/users');
+const morgan = require('morgan');
+const cors = require('cors');
 
+app.use(cors())
+app.use(morgan('dev'))
 app.use(express.json());
 
-//Data mockup
-const users = [
-    { id: '101', name: "Somchai", role: "Admin" },
-    { id: '102', name: "Somsri", role: "USer" },
-]
+const userRouter = require('./routes/users');
+const { users } = require('./data/data')
 
 app.get('/', (req, res) => {
     return res.send(`สวัสดียามเช้า`);
-});
-
-// 1. Dynamic Route (สั้นกระชับ ค้นหาแล้วส่งผลลัพธ์ทันที)
-// http://localhost:3000/users/101
-app.get('/users/:id', (req, res) => {
-    const user = users.find((u) => u.id === req.params.id);
-    user ? res.status(200).json(user) : res.status(404).json({ error: "Not Found" })
 });
 
 // 2. Query Route (ลดรูปตัวแปรและใช้ Array Methods บรรทัดเดียว)
