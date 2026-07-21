@@ -12,7 +12,7 @@ router.get('/', (req, res) => {
 // 1. Dynamic Route (สั้นกระชับ ค้นหาแล้วส่งผลลัพธ์ทันที)
 // http://localhost:3000/users/101
 router.get('/:id', (req, res) => {
-    const user = users.find((u) => u.id === req.params.id);
+    const user = users.find((u) => u.id === parseInt(req.params.id));
     user ? res.status(200).json(user) : res.status(404).json({ error: "Not Found" })
 });
 
